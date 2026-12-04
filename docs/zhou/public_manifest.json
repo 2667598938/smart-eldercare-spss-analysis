@@ -1,0 +1,100 @@
+{
+  "scope": "public-safe exact originals; individual-level files omitted",
+  "files": [
+    {
+      "path": "docs/zhou/README_CN.md",
+      "git_blob_sha": "4b74c0da1b28f121d61ded93097d833b900228ed"
+    },
+    {
+      "path": "docs/zhou/variable_dictionary.csv",
+      "git_blob_sha": "300cad6c864874b21d55d15bb58267fa4e2679a6"
+    },
+    {
+      "path": "output/tables/zhou/cluster_profiles.csv",
+      "git_blob_sha": "7d8e18a99a26d2b33a15a7c427d0cd60e37b856b"
+    },
+    {
+      "path": "output/tables/zhou/cluster_selection.csv",
+      "git_blob_sha": "8e3b64f43ce212ba9d93003410c79de860108340"
+    },
+    {
+      "path": "output/tables/zhou/communalities.csv",
+      "git_blob_sha": "9c52736299fad5841bbca5b17baa379ee6c75613"
+    },
+    {
+      "path": "output/tables/zhou/descriptives.csv",
+      "git_blob_sha": "3bf99866310c6b1141da9d392db4d2ce4db2f247"
+    },
+    {
+      "path": "output/tables/zhou/factor_loadings.csv",
+      "git_blob_sha": "30a77e7e523b8d639996342589526d07ece1170e"
+    },
+    {
+      "path": "output/tables/zhou/group_sensitivity.csv",
+      "git_blob_sha": "b8a33ae7c226c9dfa6412a1528bfe5d799dc6145"
+    },
+    {
+      "path": "output/tables/zhou/parallel_analysis.csv",
+      "git_blob_sha": "a08229b8f99e7c4ad205d45d393296ad499055ba"
+    },
+    {
+      "path": "output/tables/zhou/posthoc.csv",
+      "git_blob_sha": "eee9e5b473eb55c48e71a71c6c8692eaa654dfdc"
+    },
+    {
+      "path": "output/tables/zhou/regression_diagnostics.csv",
+      "git_blob_sha": "a44ec85f9e0e3f97ea40bc87fee7c1dc23edf7fb"
+    },
+    {
+      "path": "output/tables/zhou/regression_recheck.csv",
+      "git_blob_sha": "c977d92ca3878d1ac0f86e992b60e563bddde438"
+    },
+    {
+      "path": "output/tables/zhou/reliability.csv",
+      "git_blob_sha": "03778122409d0c2b1a8b886e6d9db0d8fe81e033"
+    },
+    {
+      "path": "output/tables/zhou/spearman_p.csv",
+      "git_blob_sha": "2cdb25eff3434a6b6681cafda014a4907065f879"
+    },
+    {
+      "path": "output/tables/zhou/spearman_rho.csv",
+      "git_blob_sha": "ac5e528f6e9c22f1f573d47cf6c2650d130fa180"
+    },
+    {
+      "path": "output/tables/zhou/verification.json",
+      "git_blob_sha": "5e873e498de27e1a6225870b5a8c5cc8003ea8fe"
+    },
+    {
+      "path": "output/tables/zhou/welch_anova.csv",
+      "git_blob_sha": "bf9e5c1b180df58360c5b5573db1f2062e7c9c7e"
+    },
+    {
+      "path": "output/tables/zhou/welch_t.csv",
+      "git_blob_sha": "82010c910d71ef5a23e2f052919157c0b6b8623c"
+    },
+    {
+      "path": "report/智慧康养统计分析_研究初稿.docx",
+      "git_blob_sha": "04e4b4164218f3bf31e3ff542d147d07b1e9ad6e"
+    },
+    {
+      "path": "scripts/zhou/build.py",
+      "git_blob_sha": "e1e3e31ec58aef1a129b7163331ab6e39a650eec"
+    },
+    {
+      "path": "scripts/zhou/run_in_spss.sps",
+      "git_blob_sha": "1d497bd17b101db602c7e6bbca088956f2f7a800"
+    },
+    {
+      "path": "slides/智慧康养统计分析_答辩演示.pptx",
+      "git_blob_sha": "3c54b25b34a23c083e520070c76a7358902b1e33"
+    }
+  ],
+  "local_only": [
+    {
+      "path": "zhou_formal_v1.zip",
+      "sha256": "97079aba74a0c1827c4f8397425618869cd64c0d082300d935b548f571a69288",
+      "reason": "contains individual-level data"
+    }
+  ]
+}

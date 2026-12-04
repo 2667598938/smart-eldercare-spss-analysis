@@ -1,0 +1,7 @@
+variable,group1,group2,difference,p,p_holm
+living,Individuals living alone,Living with children only,0.7985507246376811,0.0016239876968720181,0.00811993848436009
+living,Individuals living alone,Living with spouse and children,0.8435028248587573,0.00034881826805191495,0.0020929096083114897
+living,Individuals living alone,Living with spouse only,0.5100323624595471,0.012992176135985075,0.0519687045439403
+living,Living with children only,Living with spouse and children,0.04495210022107621,0.8277104051296306,0.8277104051296306
+living,Living with children only,Living with spouse only,-0.288518362178134,0.12300877377867758,0.24601754755735517
+living,Living with spouse and children,Living with spouse only,-0.3334704623992102,0.032080713656544496,0.09624214096963349

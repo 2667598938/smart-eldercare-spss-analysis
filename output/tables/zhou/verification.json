@@ -1,0 +1,70 @@
+{
+  "source": "zhou_2024_smart_home_intention.csv",
+  "sha256": "a1bf4f077099603b4acb68794945899e43d75231d08b65dd5ee96a5a94e2ec37",
+  "n": 200,
+  "response_rows": 2600,
+  "raw_item_alpha": 0.9071024451110598,
+  "reverse_item_alpha": 0.7613722947940633,
+  "kmo": 0.9092182161292767,
+  "bartlett_chi2": 1351.6530666824217,
+  "bartlett_df": 78,
+  "flag70": 23,
+  "all_same": 14,
+  "original_variables_including_id": 21,
+  "derived_variables": 11,
+  "diagnostics": [
+    {
+      "model": "all_raw",
+      "n": 200,
+      "r2": 0.5224857783541501,
+      "adj_r2": 0.5101787107859581,
+      "BP_LM_p": 0.3087588725389353,
+      "RESET_HC3_F_p": 0.014341552492819832,
+      "Shapiro_residual_p": 0.5358108346886967,
+      "max_cook": 0.07663285755076202,
+      "cook_gt_4_n": 16,
+      "fitted_below1_above5": 0
+    },
+    {
+      "model": "unflagged_raw",
+      "n": 177,
+      "r2": 0.37569985819525964,
+      "adj_r2": 0.35744546808401,
+      "BP_LM_p": 0.5270638114688464,
+      "RESET_HC3_F_p": 0.011687762346416957,
+      "Shapiro_residual_p": 0.8249480746052885,
+      "max_cook": 0.0726681941432425,
+      "cook_gt_4_n": 13,
+      "fitted_below1_above5": 0
+    },
+    {
+      "model": "all_reverse",
+      "n": 200,
+      "r2": 0.5224857783541501,
+      "adj_r2": 0.5101787107859581,
+      "BP_LM_p": 0.3087588725389353,
+      "RESET_HC3_F_p": 0.014341552492819607,
+      "Shapiro_residual_p": 0.5358108346885448,
+      "max_cook": 0.07663285755076144,
+      "cook_gt_4_n": 16,
+      "fitted_below1_above5": 0
+    },
+    {
+      "model": "unflagged_reverse",
+      "n": 177,
+      "r2": 0.37569985819525964,
+      "adj_r2": 0.35744546808401,
+      "BP_LM_p": 0.5270638114688518,
+      "RESET_HC3_F_p": 0.01168776234641698,
+      "Shapiro_residual_p": 0.8249480746053739,
+      "max_cook": 0.07266819414324296,
+      "cook_gt_4_n": 13,
+      "fitted_below1_above5": 0
+    }
+  ],
+  "cluster_ari_median": 1.0,
+  "cluster_ari_p10": 0.43439480552369386,
+  "cluster_ari_min": 0.18917264929623656,
+  "cluster_silhouette": 0.47095529358750327,
+  "status": "Python actual calculations; IBM SPSS not executed"
+}

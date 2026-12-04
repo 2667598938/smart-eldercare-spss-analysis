@@ -1,0 +1,33 @@
+﻿variable,label,type,measure,value_labels,rule
+id,受访者编号,numeric,nominal,原始ID,原始编号，非分析预测变量
+gender,性别,numeric,nominal,1=男 [Male]; 2=女 [Female],来源原始类别，不推断未调查的连续数值
+agegrp,年龄组,numeric,ordinal,1=60–74岁 [60 ~ 74 years old]; 2=75–90岁 [75 ~ 90 years old]; 3=90岁以上 [＞ 90 years old],来源原始类别，不推断未调查的连续数值
+educ,学历,numeric,ordinal,1=未接受正规教育 [Illiterate]; 2=小学 [Primary School]; 3=初中 [Junior High School]; 4=高中及以上 [High School and above],来源原始类别，不推断未调查的连续数值
+income,月收入类别（保留来源边界）,numeric,ordinal,1=低于1000元 [＜ 1000 yuan]; 2=1000–2000元 [1000 ~ 2000 yuan]; 3=2001–3000元 [2001 ~ 3000 yuan]; 4=高于3001元（原标签） [＞ 3001 yuan],来源原始类别，不推断未调查的连续数值
+care,自理能力,numeric,ordinal,1=完全自理 [Fully independent]; 2=需要部分帮助 [Need some help]; 3=完全依赖 [Fully dependent],来源原始类别，不推断未调查的连续数值
+living,居住方式,numeric,nominal,1=独居 [Individuals living alone]; 2=仅与配偶居住 [Living with spouse only]; 3=仅与子女居住 [Living with children only]; 4=与配偶及子女居住 [Living with spouse and children],来源原始类别，不推断未调查的连续数值
+exper,智能家居了解程度（原始类别）,numeric,nominal,1=不了解 [No knowledge]; 2=了解 [Understanding]; 3=熟悉 [Familiar]; 4=掌握 [Mastery]; 5=熟练 [Proficient],来源原始类别，不推断未调查的连续数值
+PU1,智能家居是生活必需系统,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PU2,智能家居更能满足需要,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PU3,智能家居改善生活质量,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PEOU1,智能家居容易学习操作,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PEOU2,智能家居生活便利,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+UI1,未来主动购买智能家居产品,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+UI2,愿向亲友分享智能家居产品,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+ITS1,子女会指导使用,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+ITS2,子女指导下容易操作,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PV1,购买和使用费用可接受,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PV2,智能家居物有所值,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,保留原始响应
+PR1,相信智能家居安全稳定（原始编码）,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,PR1/PR2原始值不改变；方向待原工作簿核实
+PR2,相信智能家居不会泄露隐私（原始编码）,numeric,ordinal,1=完全不同意;2=不同意;3=中立;4=同意;5=完全同意,PR1/PR2原始值不改变；方向待原工作簿核实
+pu,感知有用性,numeric,scale,1–5,"算术均值：PU1,PU2,PU3"
+peou,感知易用性,numeric,scale,1–5,"算术均值：PEOU1,PEOU2"
+ui,使用意愿,numeric,scale,1–5,"算术均值：UI1,UI2"
+its,代际技术支持,numeric,scale,1–5,"算术均值：ITS1,ITS2"
+pv,感知价值,numeric,scale,1–5,"算术均值：PV1,PV2"
+pr,PR原始方向得分,numeric,scale,1–5,"算术均值：PR1,PR2"
+pr_rev,PR方向翻转敏感性得分,numeric,scale,1–5,6-pr；不是另一个独立构念
+age2,合并年龄组,numeric,nominal,0=60–74岁;1=75岁及以上,合并极小年龄组
+care2,合并自理能力组,numeric,nominal,0=完全自理;1=需要帮助或依赖,合并极小自理组
+maxsame,13题中出现次数最多的选项频数,numeric,scale,1–13,仅作为质量诊断
+flag70,相同选项占比达到70%,numeric,nominal,0=未达到;1=达到,maxsame>=10；主分析不删
