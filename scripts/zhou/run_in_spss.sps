@@ -92,9 +92,15 @@ DESCRIPTIVES VARIABLES=pu peou its pv pr /SAVE.
 QUICK CLUSTER Zpu Zpeou Zits Zpv Zpr /CRITERIA=CLUSTER(2) MXITER(100) /SAVE=CLUSTER(group2) /PRINT=INITIAL CLUSTER.
 MEANS TABLES=pu peou its pv pr ui BY group2 /CELLS=COUNT MEAN STDDEV.
 * Sensitivity: do not permanently discard flagged rows.
-TEMPORARY.
-SELECT IF flag70=0.
+* STATIC FIX 2026-12-04: TEMPORARY+SELECT IF only applies to the next procedure,
+* so the second regression below would silently run on all 200 cases. Use FILTER instead.
+COMPUTE keep_sens=(flag70=0).
+FREQUENCIES VARIABLES=keep_sens.
+FILTER BY keep_sens.
 REGRESSION /STATISTICS COEFF R ANOVA CI(95) /DEPENDENT ui /METHOD=ENTER pu peou its pv pr.
 REGRESSION /STATISTICS COEFF R ANOVA CI(95) /DEPENDENT ui /METHOD=ENTER pu peou its pv pr_rev.
+FILTER OFF.
+DELETE VARIABLES keep_sens.
+EXECUTE.
 SAVE OUTFILE='zhou_analysis.sav'.
 OUTPUT SAVE OUTFILE='zhou_analysis.spv'.
