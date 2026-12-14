@@ -255,6 +255,10 @@ def analyse(d, t):
         save(t, name, pd.DataFrame(mat, index=six.columns, columns=six.columns), True)
     ui_freq = d.ui.value_counts().sort_index()
     save(t, "ui_counts", dict(score=ui_freq.index, n=ui_freq.values, share=ui_freq.values / len(d)))
+    # Separate buying and sharing when the same mean represents different answers.
+    pairs = pd.crosstab(d.UI1, d.UI2).reindex(index=range(1, 6), columns=range(1, 6), fill_value=0)
+    pairs.columns = [f"UI2_{i}" for i in pairs.columns]
+    save(t, "intention_pairs", pairs, True)
     compare(d, t)
     return dict(
         n=len(d),
