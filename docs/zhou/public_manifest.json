@@ -284,6 +284,12 @@
       "bytes": 8648
     },
     {
+      "path": "scripts/zhou/build_deck.cjs",
+      "git_blob_sha": "5eea4b774408f5043e047e66b11805125aeaa8ac",
+      "sha256": "39cc8a2b2eae639f39e1769a06476ac5b8de81e3a4f24bb52db23063fd70b298",
+      "bytes": 4524
+    },
+    {
       "path": "scripts/zhou/figures.py",
       "git_blob_sha": "03d8e7a0ac176151e46b04694e3e337ee2e292b4",
       "sha256": "466c60020a6000491f49fbb96aa69e23807017f3cf54082aa677fd3d98dc9084",
@@ -378,6 +384,12 @@
       "git_blob_sha": "a1c63992319a758366c37d5652b3c2dc6f88fc7b",
       "sha256": "cb7978da184b5eba40bedaf82fe396522c12782f8ec7de1bc97c2005d90dec1c",
       "bytes": 130602
+    },
+    {
+      "path": "slides/talk.json",
+      "git_blob_sha": "cca5a965d2822c9f216390ef7a989db06a951dc9",
+      "sha256": "a559198d24a641458b36a459d80a6f6108c05dea2ac41284e44024589d53356a",
+      "bytes": 38721
     },
     {
       "path": "slides/智慧康养统计分析_答辩演示.pptx",
