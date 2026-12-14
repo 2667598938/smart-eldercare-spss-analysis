@@ -19,3 +19,22 @@ __pycache__/
 
 # 本地个人草稿（不入库）
 local/
+
+# 个人作业、调查明细和软件输出
+/partial/
+/delivery/
+/private/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+run_[0-9]*/
+*.sav
+*.zsav
+*.spv
+*.zip
+*_numeric.csv
+source.csv
+publisher.xls
+*含截图*.docx
+*检测报告*

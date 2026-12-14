@@ -1,31 +1,28 @@
-# 智慧康养 SPSS 正式执行包 V1
+# 从源数据重建与复核
 
-题目：基于SPSS的智慧康养数据综合统计分析——老年人智能家居使用意愿及其影响因素研究。
+本项目使用 Zhou 等（2024）老年人智能家居意愿问卷。[原始资料及校验值](../../data/zhou_source.md)和[字段字典](variable_dictionary.csv)可与本地输出对照。
 
-## 证据边界
-- source.csv 为用户提供的 Item Response Warehouse 规范化长表，200个案、2600条响应。与出版社原始Excel尚未逐字节比对。原论文：Zhou C, Qian Y, Kaner J (2024), PLOS ONE 19(3):e0300574, DOI:10.1371/journal.pone.0300574。数据入口：https://itemresponsewarehouse.org/tables/zhou_2024_smart_home_intention/ 。公开许可与署名参见原论文与仓库。
-- demographics_numeric.csv 与 items_numeric.csv 是同一调查拆分出的两个同源表，非独立调查。按id排序后合并。所有原始响应保留，变量编码见variable_dictionary.csv。
-- 统计结果是真实Python计算，不是SPSS结果。run_in_spss.sps 已静态检查关键命令，尚未在IBM SPSS实际运行。当前环境未安装SPSS、PSPP或pyreadstat，不能生成已核验的SAV/SPV。
-- PR原始方向保留，同时构造pr_rev=6-pr作为方向敏感性检查。公开数据原方向总体α=0.9071，再反向后为0.7614；不得根据这一现象声称已确定原始Excel方向。原文说明反向处理，存在不确定性，PR方向不作实质解释。
-- 原论文的70%同选项剔除规则在现有数据仍标记23人（包括14名完全同选项者）。全样本作为主分析，177人作为敏感性分析。不能直接将23人认定为造假或自动剔除。
+## 数据准备
 
-## Windows SPSS操作（建议26或以上桌面版）
-1. 把整个ZIP解压到 C:\\zhou_formal_v1，保持文件同目录。另建空的工作目录避免覆盖以前输出。
-2. 打开IBM SPSS Statistics；文件→打开→语法，选择run_in_spss.sps。修改首行CD路径为实际解压目录。运行→全部；若存在错误，先处理错误，不继续引用后续输出。
-3. 数据编辑器：检查200行、编号唯一；输出中indemo、initem、idcount均应为1（每项200）。变量视图核对标签、值标签和尺度。保存zhou_analysis.sav。
-4. 查看各段输出，核对下列预期值。结果查看器保存zhou_analysis.spv；不能用文本或截图代替SPV。SPSS标准OLS p值、Games–Howell事后比较、聚类初始化可能和Python辅助计算不同，必须分别注明。
-5. 保存本人在SPSS软件中真实操作截图：变量视图、合并对账、描述统计、独立样本检验、Welch ANOVA、相关矩阵、回归模型和残差图、KMO/Bartlett与模式矩阵、聚类中心和人数。按实际操作顺序编号。
-6. 把SAV、SPV和真实截图上传以核对最终报告。检测报告与评分表必须由本人实际取得，不能凭空生成。
+在仓库根目录使用 Python 3.12 和 [requirements.txt](../../scripts/zhou/requirements.txt) 中的版本。用 `python scripts/zhou/build.py --download` 建立 `local/zhou/`。同名非空目录不会被覆盖。已下载数据时，改用 `python scripts/zhou/build.py local/raw/source.csv --xls local/raw/publisher.xls --out local/recheck`。如不传入 `--xls`，输出不会包含原工作簿的逐格比对。
 
-## 预期对账值（Python独立计算）
-N=200；UI均值3.13；总体α=.907102；KMO=.909218；Bartlett χ²=1351.653、df=78；OLS R²=.522486、调整R²=.510179。模型五项B：PU=.411609、PEOU=.136018、ITS=.015781、PV=.221197、PR=.051293。排除质量标记后R²=.375700。聚类K=2的Python轮廓系数=.470955，SPSS的类别编号和人数不一定完全相同。
+`tables/` 保存汇总值。`zhou_prepared.sav` 为 pyreadstat 生成并重新读取的准备文件，回读检查 200×32 个值、变量名称、格式、标签、测量尺度和 23 组值标签。IBM 运行从两张 CSV 开始，按 [Windows 操作指南](SPSS实跑手册_Windows.md) 执行。
 
-## 新增复核结论
-- HC3稳健t推断：全样本PU及PV显著，177人敏感性仍显著；反转PR仅改变其系数符号及截距，不改变模型拟合。
-- BP检验p=.309，残差Shapiro p=.536；不能证明方差齐性或正态性。RESET HC3 p=.014，提示线性模型可能遗漏非线性或其他结构。将该模型定位为探索性关联模型，不作预测或因果保证。
-- 六项组间检验Holm校正：全样本自理能力p=.043、居住方式p=.008；177人样本分别为.573和.071，结论对质量筛选敏感。
-- 聚类50次80%子抽样，ARI中位数1.000、10%分位数.434、最小.189，部分重抽样不稳定，不能作为确定性人群标签。
-- 13题相关矩阵平行分析推荐2因子；现有数据维度与原TAM六构念不完全对应。模式矩阵不代表独立验证；二题量表信度及方向需要谨慎解释。
+## 已完成的两套计算
 
-## 文件
-build.py：数据转换与核验、补充诊断、SPSS语法生成。复现：安装 numpy pandas scipy statsmodels scikit-learn，执行 python build.py source.csv。此前统计结果放在 pilot_tables（含原方向主分析、因子载荷与轮廓系数）。请以本轮 regression_recheck.csv 的 HC3 t 分布 p值为新版推断口径。说明、表格、语法均不得视为已经通过实际SPSS验证。
+1. Python 分析含 1,000 次平行分析、主轴因子与直接斜交旋转、五变量回归及 HC3 稳健标准误、Welch 与 Games–Howell 检验、Holm 校正、不同聚类数和子抽样稳定性。结果见[汇总目录](../../output/tables/zhou)。固定种子 20261204，聚类主模型每个 k 尝试 50 次初始化。
+2. GNU PSPP 2.0.1 从原输入重新完成排序、合并、计分、描述统计、分组检验、平均秩相关、多元回归、信度、主轴因子提取与 K 均值分析。使用 `python scripts/zhou/pspp_check.py local/zhou local/pspp` 复跑，需已安装 `pspp` 和 `pspp-output`。输出目录必须为新目录。其 SPV、PDF 和 SAV 单独标识，以免与 IBM 输出混淆。
+3. 两次运行的 6,400 格数据完全一致。六项多组 Welch 检验以组人数除以组方差作为权重独立复算，统计量、自由度及 p 值通过 1e-8 绝对误差核对。两次敏感性分析回归总自由度均为 176。秩相关采用并列平均秩的 Pearson 相关。GNU PSPP 此次仅核对未旋转的主轴因子解。两类聚类人数分别为 173 与 27、161 与 39，需保留这种差异。[复核记录](../../output/tables/zhou/PSPP_checks.json)列明辅助运行结果。
+
+[IBM SPSS 语法](../../scripts/zhou/run_in_spss.sps)尚未在 IBM SPSS Statistics 中运行。报告图 4～13 为 GNU PSPP 输出节选，不充作 IBM 操作截图。不同软件须分别注明，答辩时据实介绍完成的步骤。
+
+## 再现与检查
+
+```sh
+python -m unittest discover -s scripts/zhou -v
+python scripts/zhou/figures.py
+```
+
+没有本地数据时个案核验测试将跳过。可将环境变量 `ZHOU_RUN` 指向已生成的运行目录。图表脚本从公开汇总表读取，需可用的中文字体，或将环境变量 `CJK_FONT` 指向中文 OTF 或 TTF 文件。输出图片在 `output/figures/`。若在其他平台复算，表格末位可因浮点舍入不同而变化。
+
+个人版离线插图工具位于 [scripts/zhou/screens](../../scripts/zhou/screens)。完整下载目录并在本地打开 HTML。内含 JSZip 3.10.1 和原许可声明，实际处理不向网站上传报告。个人版 Word、输出和检测文件只应保留在个人目录。

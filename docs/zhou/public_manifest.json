@@ -1,100 +1,371 @@
 {
-  "scope": "public-safe exact originals; individual-level files omitted",
+  "scope": "Public project files except this manifest. No named student copies or individual-level data.",
   "files": [
     {
+      "path": ".gitattributes",
+      "git_blob_sha": "1a28d01c1d40eb29b5377580171192b18a831f71",
+      "sha256": "7b3a6c3cb68207d5204b96aa024b1bce0f40a104033d78b1edc97ebeceb640d0",
+      "bytes": 156
+    },
+    {
+      "path": ".gitignore",
+      "git_blob_sha": "d19bb7c66ecc1631da2ffb1f1b1766b424c330d2",
+      "sha256": "8a5d6a154c77be02e02fa5aa18d6a5010e77806ffbcd8700aa3691b805230c8a",
+      "bytes": 475
+    },
+    {
+      "path": "DOUBAO-START-HERE.md",
+      "git_blob_sha": "cc0951279a5e656fc2c68753493bff4cfde2cd1c",
+      "sha256": "205f8275aa79f852cc601903050ad282d6ab125fb07bde361e912af5ed6ec5ac",
+      "bytes": 526
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "a9a17321a1e34fd1063c15fa602678be3a89b10e",
+      "sha256": "382a4f8ad2791e3cd02bc26b8c40d120a2224edf2ec238281666519dc9841c4e",
+      "bytes": 4120
+    },
+    {
+      "path": "data/README.md",
+      "git_blob_sha": "7535daa7ee737bdcdc1e51d543d672987d204907",
+      "sha256": "0322e1dcbf4f707591018036a48dcc69993d56102af5de1286bbfe4e49fa48a5",
+      "bytes": 809
+    },
+    {
+      "path": "data/processed/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "data/raw/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "data/zhou_source.md",
+      "git_blob_sha": "5a54fcad04187977730c958bf4bc5e06e566fb01",
+      "sha256": "b8fb8aea75bad60c016513d4463571ade797c0fdd7d629842abebebee05274da",
+      "bytes": 1485
+    },
+    {
       "path": "docs/zhou/README_CN.md",
-      "git_blob_sha": "4b74c0da1b28f121d61ded93097d833b900228ed"
+      "git_blob_sha": "369c26ac7f5bcdaa37aa7586acbc4e0645f9c5f4",
+      "sha256": "1b83c4a7ee60974db79343ceb7d422ec04a5646a0a60fd94bdd103dec63d8137",
+      "bytes": 3218
+    },
+    {
+      "path": "docs/zhou/SPSS实跑手册_Windows.md",
+      "git_blob_sha": "5b889ab1da01198990fd429f3db6a971f7ca48bc",
+      "sha256": "2d8ba1a393947638d55ff836fe7d5440b4945750c2760a5a9e557d3c80c89367",
+      "bytes": 4288
+    },
+    {
+      "path": "docs/zhou/SPSS执行前静态审查.md",
+      "git_blob_sha": "cb0a3a4eda4bd1e6cc082b04d2be5893ff0aa2ef",
+      "sha256": "0f5b7864df7bd83c78ba97cdfc4c7d53386960cf141e3d613f83c045ac703cf1",
+      "bytes": 1408
     },
     {
       "path": "docs/zhou/variable_dictionary.csv",
-      "git_blob_sha": "300cad6c864874b21d55d15bb58267fa4e2679a6"
+      "git_blob_sha": "57fa3b5cded206a341a5a7020279a6eebe3b8b55",
+      "sha256": "674dacddca0200c03ad297c63c4e15e741bfa3c511b813dc24e0ac9e6d09ec52",
+      "bytes": 3977
+    },
+    {
+      "path": "docs/zhou/答辩练习.md",
+      "git_blob_sha": "c36c3d12707e09832812871bca4f4986ad4af718",
+      "sha256": "621c5ac2d35defefe6593b0bf870a2120ca892a8a70309c6d07d6d6ba9c05473",
+      "bytes": 5940
+    },
+    {
+      "path": "docs/分析方案.md",
+      "git_blob_sha": "d658ed994014087df159c9b93bd1b10e70c2d800",
+      "sha256": "bc99b3f320bf7a14872a29534d4d66c0f2f78214e861b7036a2b2ce65c8f7e81",
+      "bytes": 1856
+    },
+    {
+      "path": "docs/变量字典.md",
+      "git_blob_sha": "ba10c7b0a91b237ad7385eec57dcc1fb96efef6f",
+      "sha256": "27b32bed2c741084cbb8cc1bfea59fa14d77e43596c093aa9f01e048075e10bf",
+      "bytes": 1204
+    },
+    {
+      "path": "docs/项目作业任务书.docx",
+      "git_blob_sha": "75c18b3fc27fd85ef565a63e29802f42441581b5",
+      "sha256": "a6a520cdcd5032e9acb1f6978458fe3911638441a91125abc6526a16888a8919",
+      "bytes": 34243
+    },
+    {
+      "path": "output/figures/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "output/figures/living_ci.png",
+      "git_blob_sha": "5df79305d4f3f674f894a9172c7278cbf24c4b14",
+      "sha256": "49a3f9dd5ba3b7666f564a7da5fd8d159322da38bdaffdf3b74e023091881a34",
+      "bytes": 64456
+    },
+    {
+      "path": "output/figures/regression_ci.png",
+      "git_blob_sha": "6b70f9f1fdb69f0afcd1b820fbef5f2e3f3e6911",
+      "sha256": "77d9b52fa409df9ea73308ce4dc81f99c087d67e0fad626a4e654ffe8146b9c2",
+      "bytes": 71584
+    },
+    {
+      "path": "output/figures/ui_distribution.png",
+      "git_blob_sha": "da9da960fc20635474091948696df2d44bbf45cd",
+      "sha256": "9b5e7c8e41582bfe4d25aab7a8511e7c9fe208e2abf7b84ff950e1b1d85ca804",
+      "bytes": 38387
+    },
+    {
+      "path": "output/tables/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "output/tables/zhou/PSPP_checks.json",
+      "git_blob_sha": "83492b09a682d2f000cf91eb6222822438cb3c72",
+      "sha256": "a97fffabf3e534d0b72294ff1c6456548b936ccd39cf3ba0a695d73e033cdf94",
+      "bytes": 1430
     },
     {
       "path": "output/tables/zhou/cluster_profiles.csv",
-      "git_blob_sha": "7d8e18a99a26d2b33a15a7c427d0cd60e37b856b"
+      "git_blob_sha": "430b77dc5a5e34e36c56523da3e7a5fa04d3de83",
+      "sha256": "2f679ae9b81621eac9b384f2d49a3ce4361d8c2bb018c24602348df8a7fad4fe",
+      "bytes": 208
     },
     {
       "path": "output/tables/zhou/cluster_selection.csv",
-      "git_blob_sha": "8e3b64f43ce212ba9d93003410c79de860108340"
+      "git_blob_sha": "c8550485fab9fedbd751b2db83352ba95df87f82",
+      "sha256": "c98fefa7b5c00097d222f5ca5c756353c5fedbfc38b2984346da718b6610e863",
+      "bytes": 96
     },
     {
       "path": "output/tables/zhou/communalities.csv",
-      "git_blob_sha": "9c52736299fad5841bbca5b17baa379ee6c75613"
+      "git_blob_sha": "1ce5cd9c81d5f6a29ef26b678ed2a7e865efdccb",
+      "sha256": "211ffd297c8a1e0a61440eb9491334275c1706a28533509758418eabc0252d81",
+      "bytes": 467
+    },
+    {
+      "path": "output/tables/zhou/demographics.csv",
+      "git_blob_sha": "bf23d0c8657f888726308d0ff919936c03ef62e9",
+      "sha256": "c1f3a8f257ac1e3eb0b89bf8990a5d13d5a4d4dab92de757bd26bee96ffa803e",
+      "bytes": 442
     },
     {
       "path": "output/tables/zhou/descriptives.csv",
-      "git_blob_sha": "3bf99866310c6b1141da9d392db4d2ce4db2f247"
+      "git_blob_sha": "c2bd60f9f9b6ca3be95039b3324a91226b48d9d2",
+      "sha256": "26dcd3df2abee3192dcbb7a11cd4c739ebb2ac64dcca26be8e8960624ff3747f",
+      "bytes": 252
     },
     {
       "path": "output/tables/zhou/factor_loadings.csv",
-      "git_blob_sha": "30a77e7e523b8d639996342589526d07ece1170e"
+      "git_blob_sha": "595ac5936b48df208d4d7fad12cf50ac866e5130",
+      "sha256": "3d6ca0adad61a0b234be8a5c25793557cb32dc662a292824372da24ceb367638",
+      "bytes": 686
+    },
+    {
+      "path": "output/tables/zhou/group_descriptives.csv",
+      "git_blob_sha": "0b445f40a95f76958571d609e942eb3c2ef855be",
+      "sha256": "5df756e1740d1f46bbafda6a79e7b9ac16a788c3a56b8bf8172f434c66e7e944",
+      "bytes": 2265
     },
     {
       "path": "output/tables/zhou/group_sensitivity.csv",
-      "git_blob_sha": "b8a33ae7c226c9dfa6412a1528bfe5d799dc6145"
+      "git_blob_sha": "c6ddffcf4057398ed8a022c5c79c9b8bb8875732",
+      "sha256": "9877c1b94a99f2bbf6eef54cee26d652da36c3afd4d618768623ce48b94da51c",
+      "bytes": 1943
     },
     {
       "path": "output/tables/zhou/parallel_analysis.csv",
-      "git_blob_sha": "a08229b8f99e7c4ad205d45d393296ad499055ba"
+      "git_blob_sha": "96a4c6afc821e1c8668fa800556de423343e45c7",
+      "sha256": "e701bafabbda8abd5554bb56f4be9878dec3973a22b2009fc74d7aec5854305b",
+      "bytes": 394
     },
     {
       "path": "output/tables/zhou/posthoc.csv",
-      "git_blob_sha": "eee9e5b473eb55c48e71a71c6c8692eaa654dfdc"
+      "git_blob_sha": "7a77f17d8bd5c1da94db94e251abecadb735d2e7",
+      "sha256": "2dc9253f6be22675aef32b48483efda27a82e3861fbe711729fe6cef6029ad9c",
+      "bytes": 325
     },
     {
       "path": "output/tables/zhou/regression_diagnostics.csv",
-      "git_blob_sha": "a44ec85f9e0e3f97ea40bc87fee7c1dc23edf7fb"
+      "git_blob_sha": "788ba46ee974f97bc7f412b0dbe5b5ada4fc971b",
+      "sha256": "c9f411dd54c0a8f2263fd2ad750adbf6edb2b0ebe474caa1a2baa44497511f6f",
+      "bytes": 691
     },
     {
       "path": "output/tables/zhou/regression_recheck.csv",
-      "git_blob_sha": "c977d92ca3878d1ac0f86e992b60e563bddde438"
+      "git_blob_sha": "dff7bfd75774719206c35b1bd291be4146a398d9",
+      "sha256": "9ed5770d1a53c78367a8e5cb30c2806e863584028fc54089857e736953aa8cc6",
+      "bytes": 3487
     },
     {
       "path": "output/tables/zhou/reliability.csv",
-      "git_blob_sha": "03778122409d0c2b1a8b886e6d9db0d8fe81e033"
+      "git_blob_sha": "3e5d9106bdc0079a8de5f9e78bcd3154e4f43be8",
+      "sha256": "215eb3168ac45fb880bc00c82b0cae5b7bbf79fd2e4e45d9abb0443749bbe4ea",
+      "bytes": 121
     },
     {
       "path": "output/tables/zhou/spearman_p.csv",
-      "git_blob_sha": "2cdb25eff3434a6b6681cafda014a4907065f879"
+      "git_blob_sha": "2d44ebc1571bbb82a58225d7a38a178c58b28fae",
+      "sha256": "bfac470a4300de08d0b54059dcf601f46ccbcfeeab30eee505082f697ecc2d68",
+      "bytes": 591
     },
     {
       "path": "output/tables/zhou/spearman_rho.csv",
-      "git_blob_sha": "ac5e528f6e9c22f1f573d47cf6c2650d130fa180"
+      "git_blob_sha": "d8521b6cefeff49212e912f3f77d7f822d5dece1",
+      "sha256": "bbc74111c549138bd7a94f8d80ae6fce4d81de83796b41c4f4a230fa1f5ae2ff",
+      "bytes": 505
+    },
+    {
+      "path": "output/tables/zhou/ui_counts.csv",
+      "git_blob_sha": "2631e3d9d2dc3048b05854d90aa4a050d4fe20d4",
+      "sha256": "64ea34b01364b23c13519901ee5ad12f2b13abb9d1758d4f41d2494dca8f20ef",
+      "bytes": 112
     },
     {
       "path": "output/tables/zhou/verification.json",
-      "git_blob_sha": "5e873e498de27e1a6225870b5a8c5cc8003ea8fe"
+      "git_blob_sha": "cedbd3a02de0a06df1401bf0949d20c841b0b616",
+      "sha256": "4c196cbd8e0797eddd0e7fac8667a7d581375f0752e41f13f50502b1dee00acc",
+      "bytes": 2791
     },
     {
       "path": "output/tables/zhou/welch_anova.csv",
-      "git_blob_sha": "bf9e5c1b180df58360c5b5573db1f2062e7c9c7e"
+      "git_blob_sha": "b1defb3e123efdabd58d2b71fad378a00e84c991",
+      "sha256": "d5ce431f6771b98d1a41f212f10d126e51353640e1563d84aabb383150e53613",
+      "bytes": 459
     },
     {
       "path": "output/tables/zhou/welch_t.csv",
-      "git_blob_sha": "82010c910d71ef5a23e2f052919157c0b6b8623c"
+      "git_blob_sha": "7acc28b49ddb0b06124f23eb855e65a08fa16214",
+      "sha256": "8c46ef574ced78a3e5abad505e4885f2105a593dd80078d454c19cbf34a8d3a6",
+      "bytes": 643
     },
     {
-      "path": "report/智慧康养统计分析_研究初稿.docx",
-      "git_blob_sha": "04e4b4164218f3bf31e3ff542d147d07b1e9ad6e"
+      "path": "report/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "report/智慧康养统计分析_项目报告.docx",
+      "git_blob_sha": "f9e99bf948346c8852f952533b8f9165c43b33fc",
+      "sha256": "b5f0777076d75ab8d152335f65768e6d5af0b227ba063cd2c1af714f993e72d7",
+      "bytes": 992152
+    },
+    {
+      "path": "scripts/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "scripts/zhou/analysis.py",
+      "git_blob_sha": "a2b964332166ad1e8db9f621d2de18b1443c9b6f",
+      "sha256": "556e4601c9c40c128ee285531104c93effdf8e09e5266ba9c6a94c27fa3367ea",
+      "bytes": 10562
     },
     {
       "path": "scripts/zhou/build.py",
-      "git_blob_sha": "e1e3e31ec58aef1a129b7163331ab6e39a650eec"
+      "git_blob_sha": "fd734dd93d353ed90afc36d60723e27d0c0171e8",
+      "sha256": "fee802792beb60237eb079f718ca58e99005af9851b8f2e41cc6c07762c6e13e",
+      "bytes": 8648
+    },
+    {
+      "path": "scripts/zhou/figures.py",
+      "git_blob_sha": "03d8e7a0ac176151e46b04694e3e337ee2e292b4",
+      "sha256": "466c60020a6000491f49fbb96aa69e23807017f3cf54082aa677fd3d98dc9084",
+      "bytes": 4239
+    },
+    {
+      "path": "scripts/zhou/pspp_check.py",
+      "git_blob_sha": "344e1fecb33b0995e76ece935aa1d6e04fce06e3",
+      "sha256": "14258ac0420f1cd29ef257396d50ad5cd28041813b196c12aa88669f2fa4b186",
+      "bytes": 6008
+    },
+    {
+      "path": "scripts/zhou/requirements.txt",
+      "git_blob_sha": "a09d78f177e4de398be6f7ba2c3b95ea6efcabc2",
+      "sha256": "48951ff374542d8530a108734606a77ae1fa7259998c95bab2e0244b90281f73",
+      "bytes": 163
     },
     {
       "path": "scripts/zhou/run_in_spss.sps",
-      "git_blob_sha": "1d497bd17b101db602c7e6bbca088956f2f7a800"
+      "git_blob_sha": "ffa042b1d6b3fceaaf6d2f7da78fd685246f040e",
+      "sha256": "306bc230a99c90aaff76a6fa154b177e776aeb2212e634a04c6fe6a8af6b0ef1",
+      "bytes": 11000
+    },
+    {
+      "path": "scripts/zhou/screens/JSZip-LICENSE.txt",
+      "git_blob_sha": "f8250b37a61862ea61ea9a93d5d423cad395a364",
+      "sha256": "566c953c6090b1218ca6217dd7359d45dde46581968586dc607d59a78af6a9c4",
+      "bytes": 33753
+    },
+    {
+      "path": "scripts/zhou/screens/jszip.min.js",
+      "git_blob_sha": "ff4cfd5e8fdc49176c2d1d409afa897f40be01f4",
+      "sha256": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+      "bytes": 97630
+    },
+    {
+      "path": "scripts/zhou/screens/screens.js",
+      "git_blob_sha": "39b734f882386f01a87adad9583531e9dc2acd36",
+      "sha256": "56094c40bd4a0afa5acbc719f7299aa8477eb94a0bbd82b00dc73ce992f50600",
+      "bytes": 7577
+    },
+    {
+      "path": "scripts/zhou/screens/插入截图.html",
+      "git_blob_sha": "72f09020db8870bf7231b0474694b7bc6bb8df91",
+      "sha256": "8f14dce582df6ad881aef46b850a595c97f9bd5fb4bd83850abdae4436693a7c",
+      "bytes": 2956
+    },
+    {
+      "path": "scripts/zhou/start.cmd",
+      "git_blob_sha": "dc466efddc0d59730b2e879a6f60915c582787bf",
+      "sha256": "cbc31ea91c52f438bdfdb9520a6e02a95ac8ebf901567a869d75b3a806b76deb",
+      "bytes": 1710
+    },
+    {
+      "path": "scripts/zhou/syntax.py",
+      "git_blob_sha": "137aab812b1a702ca362077706db50ae148e9ad5",
+      "sha256": "137ae8145785de337e165e8c7a2db961fc895ee11e38cbedb027328c4765e5c3",
+      "bytes": 6245
+    },
+    {
+      "path": "scripts/zhou/test_materials.py",
+      "git_blob_sha": "525c9254a27137565a10336766eed90bbd7f2820",
+      "sha256": "797ee1473572674d841c1beec3ca741c2bd9cce9f50da4af464ec4e6b9bc7b9d",
+      "bytes": 3826
+    },
+    {
+      "path": "scripts/zhou/test_project.py",
+      "git_blob_sha": "c973589830ea9b48fa504ae5688ffe9b42f55460",
+      "sha256": "07881f29ac55ecef7affce5c60c47eb262e21fd719149ec0f9e9df3ff713d3e2",
+      "bytes": 6760
+    },
+    {
+      "path": "scripts/zhou/variables.py",
+      "git_blob_sha": "2005e64dfd3d7d32d5868975b5a7af6f45d12cf2",
+      "sha256": "d7da9817ea8fc2842cdd547ef6a384600dd48a4933fd874fbda533f06b357e10",
+      "bytes": 4654
+    },
+    {
+      "path": "slides/.gitkeep",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
     },
     {
       "path": "slides/智慧康养统计分析_答辩演示.pptx",
-      "git_blob_sha": "3c54b25b34a23c083e520070c76a7358902b1e33"
-    }
-  ],
-  "local_only": [
-    {
-      "path": "zhou_formal_v1.zip",
-      "sha256": "97079aba74a0c1827c4f8397425618869cd64c0d082300d935b548f571a69288",
-      "reason": "contains individual-level data"
+      "git_blob_sha": "6f8f2c1fc360e7d9a4c32b3e4e94347d54aba3ad",
+      "sha256": "2c657a7da496bb82fae6927f8e2cb1d05f15ff1a7e4dce8e3cf4830fec9b786b",
+      "bytes": 75520
     }
   ]
 }

@@ -1,88 +1,44 @@
-# IBM SPSS 实跑手册（Windows）
+# 从解压到提交
 
-本手册用于在**已获正版授权**的 IBM SPSS Statistics（26 及以上桌面版）中执行 `scripts/zhou/run_in_spss.sps`，采集合规证据，并把结果回传给助手完成报告与 PPT 定稿。全程约 60–90 分钟。
+本指南针对已获授权的 Windows 桌面版 IBM SPSS Statistics。只有 GitHub 仓库时，[先生成运行目录](README_CN.md)。个人包已含输入表，无需安装 Python。GNU PSPP 的复核输出单独存放。
 
-## 〇、前置确认
+## 在 IBM SPSS 中运行
 
-| 项 | 要求 |
-|---|---|
-| 软件 | IBM SPSS Statistics 26 / 27 / 28 / 29 桌面版，学校机房或自购授权 |
-| 授权 | 必须为正版；不得使用破解版或共享号 |
-| 环境 | Windows 10/11；关闭杀毒软件对 .sav 写入的锁定 |
-| 记录 | 打开 帮助 → 关于，记下版本号与 build 号，写进报告第三章开头 |
+1. 完整解压，保存并关闭其他正在编辑的 SPSS 数据，打开干净的桌面会话。进入 `zhou` 文件夹，双击 `start.cmd`。启动脚本校验原始输入，在同目录新建 `run_日期时间` 文件夹，自动填好语法的工作路径。
+2. 若未自动打开语法，在 IBM SPSS 中选“文件 → 打开 → 语法”，进入刚建的运行目录，选择 `run_in_spss.sps`。检查第二行 CD 指向该运行目录。选择“运行 → 全部”。不需要逐行复制。只要输入数据改变就应先查明原因。
+3. 若电脑不允许脚本运行，手动新建空目录，例如 `C:\zhou`。只复制 `demographics_numeric.csv`、`items_numeric.csv` 和 `run_in_spss.sps` 三个文件。若用其他路径，把语法第二行改成 `CD 'D:\work\zhou'.` 之类的实际路径，保留末尾英文句点。每次重跑用新目录。
+4. 在输出查看器逐项检查“错误”“警告”和被跳过的命令。遇到错误，先解决第一条，再到全新目录重跑。文件已生成也可能存在中途错误。核对无误后，重新打开 `zhou_analysis.sav` 和 `zhou_analysis.spv`。中间文件 demographics.sav、items.sav 及预览文件 zhou_prepared.sav 不用上交。
 
-## 一、准备目录
+## 建议保留的截图
 
-1. 解压 `zhou_formal_v1.zip` 到 `C:\zhou_formal_v1`，确认目录下有：`source.csv`、`demographics_numeric.csv`、`items_numeric.csv`、`analysis_numeric.csv`、`run_in_spss.sps`。
-2. 核对 `source.csv` 的 SHA-256 应为 `a1bf4f077099603b4acb68794945899e43d75231d08b65dd5ee96a5a94e2ec37`（PowerShell：`Get-FileHash source.csv -Algorithm SHA256`）。
-3. 另建输出目录 `C:\zhou_out`，避免覆盖。
+下表列出 13 组关键证据，老师没有规定张数。可按实际情况拆图，保持截图完整清晰。
 
-## 二、打开语法并改路径
-
-1. SPSS 菜单：文件 → 打开 → 语法，选择 `run_in_spss.sps`。
-2. 把首行 `CD "C:\zhou_formal_v1".` 改为实际解压路径（反斜杠、结尾带英文句点）。
-3. 若语法文件提示编码问题，另存为 UTF-8 后再打开；`SET UNICODE=ON.` 必须在首行区域。
-
-## 三、分段执行（不要一次性 Run All）
-
-按下列段落依次选中执行，每段核对通过再继续。出错时只回退当前段，不要带着错误往下跑。
-
-| 段 | 内容 | 通过标准 |
+| 文件编号 | 截图内容 | 检查重点 |
 |---|---|---|
-| 1 | `GET DATA` 导入两份 CSV、`SORT CASES`、`SAVE` | 两个 .sav 生成，个案数各 200 |
-| 2 | `MATCH FILES`、`FREQUENCIES indemo initem`、`AGGREGATE`、`FREQUENCIES idcount` | indemo/initem 全为 1；idcount 全为 1；N=200 |
-| 3 | `VARIABLE LABELS / LEVEL / VALUE LABELS` 全部标签段 | 变量视图标签、值标签、度量尺度齐全 |
-| 4 | `COMPUTE`/`COUNT`/`maxsame`/`flag70`、`FREQUENCIES`、`DESCRIPTIVES` | 描述统计中 UI 均值 3.13 左右；flag70 计 23 人 |
-| 5 | `EXAMINE`、三个 `T-TEST`、三个 `ONEWAY` | Welch t 自由度为小数；ONEWAY 输出 Levene 与 Welch |
-| 6 | 七条 `RELIABILITY`、`NONPAR CORR`、`REGRESSION` | α=.907；回归 R²≈.522、VIF、DW、残差图齐全 |
-| 7 | `FACTOR`、`DESCRIPTIVES /SAVE`、`QUICK CLUSTER`、`MEANS` | KMO≈.909、Bartlett χ²≈1351.653（df=78）；两类人数 |
-| 8 | 敏感性段（`keep_sens`/`FILTER`）两条回归、`FILTER OFF` | 频数显示 177/23；两模型 n 均为 177 |
-| 9 | `SAVE OUTFILE='zhou_analysis.sav'`、`OUTPUT SAVE OUTFILE='zhou_analysis.spv'` | 两个文件落盘且能重新打开 |
+| 01 | 合并后的标记和编号频数 | indemo、initem、idcount 都只出现 1，各 200 人 |
+| 02 | 变量视图 | 32 行变量，标签、值标签、小数位和尺度完整 |
+| 03 | 标记、意愿频数和条形图 | 标记 23 人，其中 14 人全同分。意愿高于 3 分共 95 人 |
+| 04 | 描述统计及按组探索 | ui 均值 3.130，标准差 0.904，查看箱线图及正态图 |
+| 05 | 独立样本 t 检验 | 自理组读取不假定等方差一行，t 约为 −2.655 |
+| 06 | 居住方式的 Welch 与事后比较 | F 约为 6.032，附 Games–Howell 结果 |
+| 07 | 双变量 Spearman 相关 | ui 与 pu、pv 分别为 0.506 和 0.526 |
+| 08 | 回归摘要、ANOVA 与系数 | 全样本总自由度 199，R² 约 0.5225，查看 B 与 VIF |
+| 09 | 残差诊断图 | 横轴 ZPRED，纵轴 ZRESID，另留概率图 |
+| 10 | 信度、KMO 与 Bartlett | 13 题原分 α 约 0.907，KMO 约 0.909 |
+| 11 | 因子分析 | 主轴因子法、两个因子、直接 Oblimin，保存模式矩阵 |
+| 12 | K 均值聚类 | 五项解释变量标准化，ui 未参与分组，保留中心、人数及均值 |
+| 13 | 筛选与恢复 | 两次回归总自由度都应为 176，关闭筛选后恢复 200 人 |
 
-## 四、截图清单（按此编号插入报告）
+### 插入真实截图
 
-| 编号 | 截图内容 | 用途 |
-|---|---|---|
-| 图 1 | 变量视图（滚动到标签与值标签列） | 证明变量属性规范（评分 20%） |
-| 图 2 | 数据视图前 20 行 + 变量数 | 证明合并结果 |
-| 图 3 | `indemo`/`initem`/`idcount` 频数输出 | 证明合并核对 |
-| 图 4 | 描述统计表（六个均值变量） | 描述性统计 |
-| 图 5 | 性别组 Welch t 检验 | 参数检验 |
-| 图 6 | 自理能力组 Welch t 检验 | 参数检验 |
-| 图 7 | 居住方式 Welch 方差分析 + Games-Howell | 参数检验 |
-| 图 8 | Spearman 相关矩阵 | 相关分析 |
-| 图 9 | 回归系数表（含 VIF）与模型摘要 | 回归分析 |
-| 图 10 | 残差散点图与 P-P 图 | 回归前提检验 |
-| 图 11 | KMO/Bartlett 表与旋转后模式矩阵 | 因子分析 |
-| 图 12 | 聚类初始中心、最终中心、各类人数 | 聚类分析 |
-| 图 13 | 敏感性回归（177 人）两模型摘要 | 稳健性 |
+按 Win + Shift + S 截取软件输出并保存为 PNG 或 JPG，多张可用 08a、08b、08c。保留输出标题、行列标签、检验数值及必要脚注。打开离线工具目录中的 `插入截图.html`，选择本项目 Word 和实际截图，核对图题后下载新副本。附图插在评分表前。若在 Word 手工插图，请使用嵌入型图片，按实际顺序写图号和图题。
 
-截图要求：只截输出窗口内容，不出现账号、桌面其他窗口、文件名含个人信息的路径；分辨率足够看清数字；每张保存为 PNG，命名 `fig01_variable_view.png` 这样的格式。
+### 解释差异
 
-## 五、保存与回传
+- Welch 检验的原始 p 与表 5 中 Holm 校正后的 p 不同。自理分组原始 p 约 0.0086，居住分组约 0.0014。Holm 校正、平行分析、聚类稳定性、HC3 和 RESET 在 Python 中另算。
+- IBM 常规回归表应对照表 7 的常规 p，稳健区间另看补充计算。p 显示为 .000 时写 p＜0.001。
+- 因子顺序、正负号和聚类编号可变化。若人数、载荷、系数有实质差异，保留实际结果，说明分析软件、参数和可能原因。不要改图来迎合预期值。
 
-1. 输出窗口：文件 → 另存为 → `zhou_analysis.spv`（若 `OUTPUT SAVE` 未识别，用此方式）。
-2. 数据窗口：文件 → 另存为 → `zhou_analysis.sav`，勾选“写入变量标签”。
-3. 关闭并重新打开两个文件，确认能正常打开、变量数与个案数正确。
-4. 回传清单：`zhou_analysis.sav`、`zhou_analysis.spv`、13 张截图、版本号截图。
-5. **不要把 .sav/.spv/截图提交到公开仓库**，用私聊或私有渠道回传。
+### 提交前
 
-## 六、常见错误处理
-
-| 现象 | 原因 | 处理 |
-|---|---|---|
-| 中文变量名乱码 | 语法文件编码不是 UTF-8 | 另存为 UTF-8（含 BOM），重开 |
-| `WELCH` 子命令报错 | 版本低于 27 | 记录版本；改用 `UNIANOVA` 或跳过该子命令，Welch 结果注明由独立计算补充 |
-| `OUTPUT SAVE` 报错 | 命令不被识别 | 改用 文件→另存为 .spv |
-| `MATCH FILES` 后 N≠200 | 未排序或 id 类型不一致 | 检查两表 id 均为数值 F8.0，先 `SORT CASES BY id` 再合并 |
-| `QUICK CLUSTER` 人数与 Python 不同 | 初始中心算法不同 | 属正常差异，记录初始中心与迭代次数，不作一致性要求 |
-| 保存 .sav 提示文件被占用 | 杀毒软件或已打开同名文件 | 关闭占用后另存新名 |
-
-## 七、跑完后交给助手的内容
-
-1. `zhou_analysis.sav`、`zhou_analysis.spv`；
-2. 13 张截图；
-3. SPSS 版本号与 build 号；
-4. 每一步与预期值不一致的地方（如有），连同输出原文位置。
-
-助手据此替换报告与 PPT 中的 Python 基线数字，补齐截图编号，并逐项对照教师任务书验收。
+核对报告首章、PPT 首页及讲稿的软件说明，按本人实际操作更新并同步结果。检查 Word 中的评分表，附学校正式文字复制比及 AIGC 检测报告，两项均须不超过 30%。只提交修订后的 Word、本人实际运行的 SAV 与 SPV、答辩 PPT 和要求的附件。保留原始输出和记录以供答辩。

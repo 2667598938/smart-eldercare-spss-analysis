@@ -1,0 +1,7 @@
+*.cmd -text whitespace=cr-at-eol
+*.sps text eol=lf
+*.csv text eol=lf
+*.docx binary
+*.pptx binary
+*.png binary
+scripts/zhou/screens/jszip.min.js -diff -text
