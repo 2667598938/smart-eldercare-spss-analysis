@@ -14,7 +14,7 @@
 2. GNU PSPP 2.0.1 从原输入重新完成排序、合并、计分、描述统计、分组检验、平均秩相关、多元回归、信度、主轴因子提取与 K 均值分析。使用 `python scripts/zhou/pspp_check.py local/zhou local/pspp` 复跑，需已安装 `pspp` 和 `pspp-output`。输出目录必须为新目录。其 SPV、PDF 和 SAV 单独标识，以免与 IBM 输出混淆。
 3. 两次运行的 6,400 格数据完全一致。六项多组 Welch 检验以组人数除以组方差作为权重独立复算，统计量、自由度及 p 值通过 1e-8 绝对误差核对。两次敏感性分析回归总自由度均为 176。秩相关采用并列平均秩的 Pearson 相关。GNU PSPP 此次仅核对未旋转的主轴因子解。两类聚类人数分别为 173 与 27、161 与 39，需保留这种差异。[复核记录](../../output/tables/zhou/PSPP_checks.json)列明辅助运行结果。
 
-[IBM SPSS 语法](../../scripts/zhou/run_in_spss.sps)尚未在 IBM SPSS Statistics 中运行。报告图 4～13 为 GNU PSPP 输出节选，不充作 IBM 操作截图。不同软件须分别注明，答辩时据实介绍完成的步骤。
+[IBM SPSS 语法](../../scripts/zhou/run_in_spss.sps)已在 IBM SPSS Statistics 23 中实际运行（见[实跑核验记录](SPSS实跑核验记录.md)）。报告图 1～4、图 8 为 IBM 操作界面截图，图 9～32 为 IBM SPSS 输出节选；GNU PSPP 的复核输出见[复核记录](../../output/tables/zhou/PSPP_checks.json)。不同软件须分别注明，答辩时据实介绍完成的步骤。
 
 ## 再现与检查
 
