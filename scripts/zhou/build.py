@@ -205,7 +205,7 @@ def main():
             sha256=digest(args.source),
             workbook_comparison=comparison,
             prepared_sav=check,
-            status="Python baseline only. IBM SPSS execution pending.",
+            status="Python baseline only. IBM SPSS results are documented separately.",
         )
         (t / "verification.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n",

@@ -1,12 +1,11 @@
-* 先在空白的 IBM SPSS Statistics 桌面会话中打开此语法。按需改下一行目录。
-* 本文件与 2026-12-15 实际执行的版本一致，仅第二行路径改为通用示例路径。
-CD 'C:\zhou_formal_v1'.
+﻿* 在新的 SPSS 会话中执行，手动运行时先核对下一行路径。.
+CD 'C:\zhou'.
 SET OLANG=SCHINESE.
 SET PRINTBACK=OFF.
 ECHO 'Smart home use intention  |  Secondary analysis  |  N = 200'.
 SHOW VERSION.
 ECHO '01  |  Match both files by respondent ID'.
-* 01 两张同源表按编号升序排列并逐个匹配。
+* 01 两张同源表按编号升序排列并逐个匹配。.
 GET DATA /TYPE=TXT /FILE='demographics_numeric.csv'
  /ARRANGEMENT=DELIMITED /FIRSTCASE=2 /DELCASE=LINE /DELIMITERS=','
  /VARIABLES=id F8.0 gender F2.0 agegrp F2.0 educ F2.0 income F2.0 care F2.0 living F2.0 exper F2.0.
@@ -21,11 +20,11 @@ MATCH FILES /FILE='demographics.sav' /IN=indemo /FILE='items.sav' /IN=initem /BY
 EXECUTE.
 AGGREGATE /OUTFILE=* MODE=ADDVARIABLES /BREAK=id /idcount=N.
 FREQUENCIES VARIABLES=indemo initem idcount.
-* 三项均应仅出现数值 1 且各有 200 人。若不符，停止后续分析。
+* 三项均应仅出现数值 1 且各有 200 人。若不符，停止后续分析。.
 DELETE VARIABLES indemo initem idcount.
 DISPLAY DICTIONARY.
 ECHO '02  |  Scoring, response quality and descriptive statistics'.
-* 02 计算量表均分、二分组及同选项质量标记。
+* 02 计算量表均分、二分组及同选项质量标记。.
 COMPUTE pu=MEAN.3(PU1,PU2,PU3).
 COMPUTE peou=MEAN.2(PEOU1,PEOU2).
 COMPUTE ui=MEAN.2(UI1,UI2).
@@ -138,7 +137,7 @@ FREQUENCIES VARIABLES=ui /STATISTICS=MEAN MEDIAN STDDEV /BARCHART FREQ.
 DESCRIPTIVES VARIABLES=pu peou ui its pv pr /STATISTICS=MEAN STDDEV MIN MAX.
 CROSSTABS /TABLES=UI1 BY UI2 /CELLS=COUNT.
 ECHO '03  |  Group comparisons and distribution checks'.
-* 03 分组诊断与差异检验。双组读取不假定等方差行，多组读取 Welch 表。
+* 03 分组诊断与差异检验。双组读取不假定等方差行，多组读取 Welch 表。.
 EXAMINE VARIABLES=ui BY gender /PLOT BOXPLOT NPPLOT /STATISTICS DESCRIPTIVES /NOTOTAL.
 EXAMINE VARIABLES=ui BY age2 /PLOT BOXPLOT NPPLOT /STATISTICS DESCRIPTIVES /NOTOTAL.
 EXAMINE VARIABLES=ui BY care2 /PLOT BOXPLOT NPPLOT /STATISTICS DESCRIPTIVES /NOTOTAL.
@@ -164,13 +163,13 @@ NPAR TESTS /K-W=ui BY income(1 4).
 ECHO 'All cases, N = 200  |  Rank test for UI  |  Grouping variable = living (Living arrangement)'.
 NPAR TESTS /K-W=ui BY living(1 4).
 ECHO '04  |  Spearman correlations and multiple linear regression'.
-* 04 相关与多元线性回归。常规标准误，HC3 另见复核表。
+* 04 相关与多元线性回归。常规标准误，HC3 另见复核表。.
 NONPAR CORR /VARIABLES=pu peou ui its pv pr /PRINT=SPEARMAN TWOTAIL /MISSING=LISTWISE.
 REGRESSION /MISSING LISTWISE /STATISTICS COEFF OUTS R ANOVA COLLIN TOL CI(95)
  /DEPENDENT ui /METHOD=ENTER pu peou its pv pr
  /SCATTERPLOT=(*ZRESID,*ZPRED) /RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID).
 ECHO '05  |  Internal consistency and principal axis factoring'.
-* 05 信度与主轴因子法。两因子来自补充平行分析。
+* 05 信度与主轴因子法。两因子来自补充平行分析。.
 RELIABILITY /VARIABLES=PU1 PU2 PU3 PEOU1 PEOU2 UI1 UI2 ITS1 ITS2 PV1 PV2 PR1 PR2 /SCALE('all13') ALL /MODEL=ALPHA.
 RELIABILITY /VARIABLES=PU1 PU2 PU3 /SCALE('pu') ALL /MODEL=ALPHA.
 RELIABILITY /VARIABLES=PEOU1 PEOU2 /SCALE('peou') ALL /MODEL=ALPHA.
@@ -182,14 +181,14 @@ FACTOR /VARIABLES PU1 PU2 PU3 PEOU1 PEOU2 UI1 UI2 ITS1 ITS2 PV1 PV2 PR1 PR2 /MIS
  /PRINT INITIAL KMO EXTRACTION ROTATION /PLOT EIGEN
  /CRITERIA FACTORS(2) ITERATE(100) /EXTRACTION PAF /ROTATION OBLIMIN.
 ECHO '06  |  K-means on five standardized scores (UI excluded)'.
-* 06 五项解释变量标准化后分两类。使用意愿仅作外部描述。
+* 06 五项解释变量标准化后分两类。使用意愿仅作外部描述。.
 DESCRIPTIVES VARIABLES=pu (zpu) peou (zpeou) its (zits) pv (zpv) pr (zpr).
 QUICK CLUSTER zpu zpeou zits zpv zpr /CRITERIA=CLUSTER(2) MXITER(100)
  /PRINT=INITIAL /SAVE=CLUSTER(group2).
 MEANS TABLES=pu peou its pv pr ui BY group2 /CELLS=COUNT MEAN STDDEV.
 DELETE VARIABLES zpu zpeou zits zpv zpr group2.
 ECHO '07  |  Sensitivity analysis  |  Unflagged cases only, n = 177'.
-* 07 对未标记样本重复六项分组检验以及两次回归。
+* 07 对未标记样本重复六项分组检验以及两次回归。.
 COMPUTE keep_sens=(flag70=0).
 FREQUENCIES VARIABLES=keep_sens.
 FILTER BY keep_sens.
@@ -218,7 +217,7 @@ FILTER OFF.
 EXECUTE.
 DELETE VARIABLES keep_sens.
 ECHO '08  |  Restore all 200 cases, save and reopen the data file'.
-* 08 恢复 200 人，保留 21 个原始字段和 11 个派生字段。
+* 08 恢复 200 人，保留 21 个原始字段和 11 个派生字段。.
 FREQUENCIES VARIABLES=flag70.
 DESCRIPTIVES VARIABLES=ui.
 SAVE OUTFILE='zhou_analysis.sav' /KEEP=id gender agegrp educ income care living exper PU1 PU2 PU3 PEOU1 PEOU2 UI1 UI2 ITS1 ITS2 PV1 PV2 PR1 PR2 pu peou ui its pv pr pr_rev age2 care2 maxsame flag70.

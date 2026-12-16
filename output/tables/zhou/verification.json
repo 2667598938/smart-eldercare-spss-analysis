@@ -93,5 +93,5 @@
     "all_matched": true,
     "writer": "pyreadstat"
   },
-  "status": "Python baseline only. IBM SPSS execution pending."
+  "status": "Python baseline only. IBM SPSS results are documented separately."
 }

@@ -1,5 +1,6 @@
 """Run with python -m unittest discover -s scripts/zhou. Optional ZHOU_RUN private folder."""
 
+import hashlib
 import json
 import os
 import unittest
@@ -22,6 +23,15 @@ class PublicChecks(unittest.TestCase):
     def test_generated_sps_matches(self):
         self.assertEqual(S, (HERE / "run_in_spss.sps").read_text(encoding="utf-8-sig"))
         self.assertIn("CD 'C:\\A''s test'.", make_syntax(r"C:\A's test"))
+        self.assertEqual(S.splitlines()[1], r"CD 'C:\zhou'.")
+        for line in S.splitlines():
+            if line.startswith("*"):
+                self.assertTrue(line.endswith("."), line)
+        self.assertIn("CROSSTABS", S)
+        run = json.loads((T / "ibm_checks.json").read_text(encoding="utf8"))
+        self.assertEqual(hashlib.sha256(S.encode("utf-8-sig")).hexdigest(), run["syntax_sha256_lf"])
+        self.assertEqual(run["shape"], [200, 32])
+        self.assertEqual(run["sav_cells_verified"], 6400)
 
     def test_sensitivity_scope(self):
         self.assertNotIn("TEMPORARY.", S)

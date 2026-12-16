@@ -3,7 +3,7 @@
 from variables import book, items, mappings, predictors, scales
 
 
-def group_tests():
+def group_tests(sample):
     commands = []
     for g in ["gender", "age2", "care2"]:
         cases = "1 2" if g == "gender" else "0 1"
@@ -11,27 +11,31 @@ def group_tests():
     for g in ["educ", "income", "living"]:
         gh = " /POSTHOC=GH ALPHA(.05)" if g == "living" else ""
         commands.append(f"ONEWAY ui BY {g} /STATISTICS DESCRIPTIVES HOMOGENEITY WELCH{gh}.")
-    commands.extend(
-        [
-            "NPAR TESTS /M-W=ui BY gender(1 2).",
-            "NPAR TESTS /M-W=ui BY age2(0 1).",
-            "NPAR TESTS /M-W=ui BY care2(0 1).",
-            "NPAR TESTS /K-W=ui BY educ(1 4).",
-            "NPAR TESTS /K-W=ui BY income(1 4).",
-            "NPAR TESTS /K-W=ui BY living(1 4).",
-        ]
-    )
+    for name, label, method, groups in [
+        ("gender", "Gender", "M-W", "1 2"),
+        ("age2", "Age group", "M-W", "0 1"),
+        ("care2", "Self-care ability", "M-W", "0 1"),
+        ("educ", "Education", "K-W", "1 4"),
+        ("income", "Monthly income category", "K-W", "1 4"),
+        ("living", "Living arrangement", "K-W", "1 4"),
+    ]:
+        commands.append(
+            f"ECHO '{sample}  |  Rank test for UI  |  Grouping variable = {name} ({label})'."
+        )
+        commands.append(f"NPAR TESTS /{method}=ui BY {name}({groups}).")
     return commands
 
 
 def make_syntax(folder=r"C:\zhou"):
-    path = folder.replace("'", "''")
+    path = str(folder).replace("'", "''")
     s = [
-        "* 先在空白的 IBM SPSS Statistics 桌面会话中打开此语法。按需改下一行目录。.",
+        "* 在新的 SPSS 会话中执行，手动运行时先核对下一行路径。.",
         f"CD '{path}'.",
-        "OUTPUT NEW.",
-        "SET PRINTBACK=ON.",
+        "SET OLANG=SCHINESE.",
+        "SET PRINTBACK=OFF.",
+        "ECHO 'Smart home use intention  |  Secondary analysis  |  N = 200'.",
         "SHOW VERSION.",
+        "ECHO '01  |  Match both files by respondent ID'.",
         "* 01 两张同源表按编号升序排列并逐个匹配。.",
     ]
     for stem, cols in [("demographics", list(mappings)), ("items", items)]:
@@ -53,6 +57,7 @@ def make_syntax(folder=r"C:\zhou"):
             "* 三项均应仅出现数值 1 且各有 200 人。若不符，停止后续分析。.",
             "DELETE VARIABLES indemo initem idcount.",
             "DISPLAY DICTIONARY.",
+            "ECHO '02  |  Scoring, response quality and descriptive statistics'.",
             "* 02 计算量表均分、二分组及同选项质量标记。.",
         ]
     )
@@ -86,19 +91,23 @@ def make_syntax(folder=r"C:\zhou"):
         + ".",
         "FREQUENCIES VARIABLES=ui /STATISTICS=MEAN MEDIAN STDDEV /BARCHART FREQ.",
         "DESCRIPTIVES VARIABLES=pu peou ui its pv pr /STATISTICS=MEAN STDDEV MIN MAX.",
+        "CROSSTABS /TABLES=UI1 BY UI2 /CELLS=COUNT.",
+        "ECHO '03  |  Group comparisons and distribution checks'.",
         "* 03 分组诊断与差异检验。双组读取不假定等方差行，多组读取 Welch 表。.",
     ]
     for g in ["gender", "age2", "care2", "educ", "income", "living"]:
         s.append(
             f"EXAMINE VARIABLES=ui BY {g} /PLOT BOXPLOT NPPLOT /STATISTICS DESCRIPTIVES /NOTOTAL."
         )
-    s += group_tests()
+    s += group_tests("All cases, N = 200")
     s += [
+        "ECHO '04  |  Spearman correlations and multiple linear regression'.",
         "* 04 相关与多元线性回归。常规标准误，HC3 另见复核表。.",
         "NONPAR CORR /VARIABLES=pu peou ui its pv pr /PRINT=SPEARMAN TWOTAIL /MISSING=LISTWISE.",
         "REGRESSION /MISSING LISTWISE /STATISTICS COEFF OUTS R ANOVA COLLIN TOL CI(95)",
         " /DEPENDENT ui /METHOD=ENTER pu peou its pv pr",
         " /SCATTERPLOT=(*ZRESID,*ZPRED) /RESIDUALS HISTOGRAM(ZRESID) NORMPROB(ZRESID).",
+        "ECHO '05  |  Internal consistency and principal axis factoring'.",
         "* 05 信度与主轴因子法。两因子来自补充平行分析。.",
     ]
     for k, v in {"all13": items, **scales}.items():
@@ -107,18 +116,20 @@ def make_syntax(folder=r"C:\zhou"):
         f"FACTOR /VARIABLES {it} /MISSING LISTWISE",
         " /PRINT INITIAL KMO EXTRACTION ROTATION /PLOT EIGEN",
         " /CRITERIA FACTORS(2) ITERATE(100) /EXTRACTION PAF /ROTATION OBLIMIN.",
+        "ECHO '06  |  K-means on five standardized scores (UI excluded)'.",
         "* 06 五项解释变量标准化后分两类。使用意愿仅作外部描述。.",
         "DESCRIPTIVES VARIABLES=" + " ".join(f"{v} (z{v})" for v in predictors) + ".",
         "QUICK CLUSTER zpu zpeou zits zpv zpr /CRITERIA=CLUSTER(2) MXITER(100)",
         " /PRINT=INITIAL /SAVE=CLUSTER(group2).",
         "MEANS TABLES=pu peou its pv pr ui BY group2 /CELLS=COUNT MEAN STDDEV.",
         "DELETE VARIABLES zpu zpeou zits zpv zpr group2.",
+        "ECHO '07  |  Sensitivity analysis  |  Unflagged cases only, n = 177'.",
         "* 07 对未标记样本重复六项分组检验以及两次回归。.",
         "COMPUTE keep_sens=(flag70=0).",
         "FREQUENCIES VARIABLES=keep_sens.",
         "FILTER BY keep_sens.",
         "FREQUENCIES VARIABLES=flag70.",
-    ] + group_tests()
+    ] + group_tests("Unflagged, n = 177")
     for pr in ["pr", "pr_rev"]:
         s.append(
             "REGRESSION /STATISTICS COEFF R ANOVA CI(95) /DEPENDENT ui /METHOD=ENTER pu peou its pv "
@@ -129,6 +140,7 @@ def make_syntax(folder=r"C:\zhou"):
         "FILTER OFF.",
         "EXECUTE.",
         "DELETE VARIABLES keep_sens.",
+        "ECHO '08  |  Restore all 200 cases, save and reopen the data file'.",
         "* 08 恢复 200 人，保留 21 个原始字段和 11 个派生字段。.",
         "FREQUENCIES VARIABLES=flag70.",
         "DESCRIPTIVES VARIABLES=ui.",

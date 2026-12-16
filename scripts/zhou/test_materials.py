@@ -1,10 +1,12 @@
 """Cross-check the published report, slide tables and chart against the actual aggregates."""
 
+import json
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 import pandas as pd
+from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[2]
 T = ROOT / "output/tables/zhou"
@@ -30,25 +32,43 @@ class MaterialChecks(unittest.TestCase):
             cls.word = ET.fromstring(doc.read("word/document.xml"))
             cls.report = tables(cls.word, W)
         with ZipFile(ROOT / "slides/智慧康养统计分析_答辩演示.pptx") as slides:
+            count = len(ET.fromstring(slides.read("ppt/presentation.xml")).find("{*}sldIdLst"))
             cls.slides = {
-                i: ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml")) for i in range(1, 12)
+                i: ET.fromstring(slides.read(f"ppt/slides/slide{i}.xml")) for i in range(1, count + 1)
             }
-            cls.notes = [slides.read(f"ppt/notesSlides/notesSlide{i}.xml") for i in range(1, 12)]
+            cls.notes = [
+                "".join(ET.fromstring(slides.read(f"ppt/notesSlides/notesSlide{i}.xml")).itertext())
+                for i in cls.slides
+            ]
             cls.chart = ET.fromstring(
                 slides.read(next(n for n in slides.namelist() if n.endswith("/chart1.xml")))
             )
 
     def test_rubric_and_slide_notes(self):
         self.assertEqual(len(self.report), 12)
-        self.assertEqual(len(list(self.word.iter(W + "drawing"))), 13)
+        self.assertEqual(len(list(self.word.iter(W + "drawing"))), 32)
         with ZipFile(ROOT / "docs/项目作业任务书.docx") as original:
             rub = tables(ET.fromstring(original.read("word/document.xml")), W)[-1]
         for i in [1, 3, 5, 7]:
             self.assertEqual(self.report[-1][i][1:7], rub[i][1:7])
-        self.assertEqual(len(self.notes), 11)
-        self.assertEqual([i for i, pg in self.slides.items() if pg.get("show") == "0"], [10, 11])
-        for sec, n in zip([20, 35, 30, 35, 40, 40, 30, 30, 40], self.notes):
-            self.assertIn(("建议用时 " + str(sec) + " 秒").encode(), n)
+        self.assertEqual(len(self.notes), 12)
+        self.assertEqual([i for i, pg in self.slides.items() if pg.get("show") == "0"], [10, 11, 12])
+        notes = json.loads((ROOT / "slides/talk.json").read_text(encoding="utf8"))["notes"]
+        script = (ROOT / "docs/zhou/五分钟逐页讲稿.md").read_text(encoding="utf8")
+        elapsed = 0
+        def stamp(seconds):
+            return f"{seconds // 60:02d}:{seconds % 60:02d}"
+        for i, (item, n) in enumerate(zip(notes, self.notes, strict=True), 1):
+            self.assertEqual(item["id"], i)
+            self.assertEqual(item["dur"] > 0, i <= 9)
+            end = elapsed + item["dur"]
+            timing = f"{stamp(elapsed)} – {stamp(end)}" if i <= 9 else "隐藏备答"
+            self.assertEqual(item["when"], timing)
+            for field in ["when", "title", "body", "hint", "ev"]:
+                self.assertIn(item[field], n)
+                self.assertIn(item[field], script)
+            elapsed = end
+        self.assertEqual(elapsed, 300)
 
     def test_distribution(self):
         data = pd.read_csv(T / "ui_counts.csv")
@@ -57,7 +77,7 @@ class MaterialChecks(unittest.TestCase):
         def cached(key):
             return [v.text for v in ser.find(C + key).iter(C + "v")]
 
-        self.assertEqual(cached("cat"), [f"{x:g}分" for x in data.score])
+        self.assertEqual(cached("cat"), [f"{x:g}" for x in data.score])
         self.assertEqual(list(map(float, cached("val"))), list(data.n))
         self.assertEqual(sum(data.n), 200)
 
@@ -74,7 +94,7 @@ class MaterialChecks(unittest.TestCase):
 
     def chart_values(self, no):
         with ZipFile(ROOT / "slides/智慧康养统计分析_答辩演示.pptx") as ppt:
-            self.assertEqual(len([f for f in ppt.namelist() if f.endswith(".xlsx")]), 5)
+            self.assertEqual(len([f for f in ppt.namelist() if f.endswith(".xlsx")]), 4)
             chart = ET.fromstring(ppt.read(f"ppt/charts/chart{no}.xml"))
         return [[float(value.text) for value in data.iter(C + "v")]
                 for data in chart.iter(C + "val")]
@@ -85,15 +105,23 @@ class MaterialChecks(unittest.TestCase):
         )
         self.assertEqual(self.chart_values(2), [list(means["mean"].round(3))[::-1]])
         reg = pd.read_csv(T / "regression_recheck.csv")
-        for series, key in zip(self.chart_values(3), ["all_raw", "unflagged_raw"], strict=True):
-            model = reg[reg.model == key].set_index("variable")
-            self.assertEqual(series, list(model.loc[["its", "pr", "peou", "pv", "pu"], "B"].round(3)))
+        labels = [e.text for e in self.slides[6].iter(A + "t")]
+        models = reg.set_index(["model", "variable"])
+        for name, key in zip(["感知有用性", "感知价值", "感知易用性", "代际技术支持", "隐私与安全原分"],
+                             ["pu", "pv", "peou", "its", "pr"], strict=True):
+            offset = labels.index(name) + 1
+            expected = [f"{models.loc[(m, key), 'B']:.3f}" for m in ["all_raw", "unflagged_raw"]]
+            self.assertEqual(labels[offset:offset+2], expected)
 
     def test_factor_and_cluster_charts(self):
-        parallel = pd.read_csv(T / "parallel_analysis.csv").round(3)
-        self.assertEqual(self.chart_values(4), parallel.T.values.tolist())
+        parallel = pd.read_csv(T / "parallel_analysis.csv", float_precision="round_trip")
+        self.assertEqual(self.chart_values(3), parallel.T.values.tolist())
         higher, lower = pd.read_csv(T / "cluster_profiles.csv").n
-        self.assertEqual(self.chart_values(5), [[39, lower], [161, higher]])
+        ibm = json.loads((T / "ibm_checks.json").read_text(encoding="utf8"))["clusters"]
+        hi, lo = [row["n"] for row in ibm]
+        self.assertEqual([hi, lo], [151, 49])
+        self.assertEqual(self.chart_values(4), [[lower, lo], [higher, hi]])
+        self.assertEqual(self.report[10][0][1:], [f"第1类（{hi}人）", f"第2类（{lo}人）"])
 
     def test_robust_intervals_word_and_deck(self):
         reg = (
@@ -110,7 +138,11 @@ class MaterialChecks(unittest.TestCase):
             self.assertEqual(word[2], f"{q.B:.3f}")
             self.assertEqual(ppt[2], word[2])
             self.assertEqual(word[5], f"［{lo}，{hi}］")
-            self.assertEqual(ppt[3], f"{lo} 至 {hi}")
+            self.assertIn("HC3", rows[0][4])
+            self.assertEqual(ppt[4], f"{lo} 至 {hi}")
+            delta = t.ppf(.975, int(q.n) - 6) * q.SE_OLS
+            expected = f"{q.B-delta:.3f} 至 {q.B+delta:.3f}".replace("-", "−")
+            self.assertEqual(ppt[3], expected)
 
     def test_holm(self):
         data = pd.read_csv(T / "group_sensitivity.csv")
