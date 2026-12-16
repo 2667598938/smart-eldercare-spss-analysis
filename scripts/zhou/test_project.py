@@ -7,7 +7,6 @@ import unittest
 from pathlib import Path
 import pandas as pd
 import numpy as np
-import pyreadstat
 from build import reshape, dictionary
 from syntax import make_syntax
 from variables import book, items, scales, cov
@@ -126,6 +125,8 @@ class DataChecks(unittest.TestCase):
         self.assertEqual(list(pd.read_csv(R / "variable_dictionary.csv").variable), list(book))
 
     def test_roundtrip(self):
+        import pyreadstat
+
         back, meta = pyreadstat.read_sav(str(R / "zhou_prepared.sav"))
         full = pd.read_csv(R / "analysis_numeric.csv")
         self.assertEqual(back.shape, (200, 32))

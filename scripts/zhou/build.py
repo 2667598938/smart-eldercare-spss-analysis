@@ -10,11 +10,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pyreadstat
 
 from variables import book, cov, items, mappings, scales
 from syntax import make_syntax
-from analysis import analyse
 
 ROOT = Path(__file__).resolve().parent
 CSV_URL = "https://redivis.com/api/v1/tables/datapages.item_response_warehouse_2:v37_0.zhou_2024_smart_home_intention/rows?format=csv"
@@ -112,6 +110,8 @@ def prepare(demo, answers):
 
 
 def write_sav(d, path):
+    import pyreadstat
+
     labels = {k: v[0] for k, v in book.items()}
     levels = {k: v[1] for k, v in book.items()}
     values = {k: v[2] for k, v in book.items() if v[2]}
@@ -181,6 +181,8 @@ def main():
         not out.exists() or (out.is_dir() and not any(out.iterdir())),
         "Use a new or empty --out folder to keep previous results",
     )
+    from analysis import analyse
+
     source = pd.read_csv(args.source)
     demo, answers = reshape(source)
     require(digest(args.source) == CSV_SHA, "CSV checksum differs from the archived edition")

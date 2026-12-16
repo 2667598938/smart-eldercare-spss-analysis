@@ -4,7 +4,15 @@
 
 ## 数据准备
 
-在仓库根目录使用 Python 3.12 和 [requirements.txt](../../scripts/zhou/requirements.txt) 中的版本。用 `python scripts/zhou/build.py --download` 建立 `local/zhou/`。同名非空目录不会被覆盖。已下载数据时，改用 `python scripts/zhou/build.py local/raw/source.csv --xls local/raw/publisher.xls --out local/recheck`。如不传入 `--xls`，输出不会包含原工作簿的逐格比对。
+在仓库根目录准备单独的 Python 3.12 环境，使用 [requirements.txt](../../scripts/zhou/requirements.txt) 中的版本。执行以下命令建立 `local/zhou/`。
+
+```sh
+python -m pip install -r scripts/zhou/requirements.txt
+python scripts/zhou/build.py --download
+python -m unittest discover -s scripts/zhou -v
+```
+
+同名非空目录不会被覆盖。已下载数据时，改用 `python scripts/zhou/build.py local/raw/source.csv --xls local/raw/publisher.xls --out local/recheck`。如不传入 `--xls`，输出不会包含原工作簿的逐格比对。
 
 `tables/` 保存汇总值。`zhou_prepared.sav` 为 pyreadstat 生成并重新读取的准备文件，回读检查 200×32 个值、变量名称、格式、标签、测量尺度和 23 组值标签。IBM 运行从两张 CSV 开始，按 [Windows 操作指南](SPSS实跑手册_Windows.md) 执行。
 
